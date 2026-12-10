@@ -190,7 +190,7 @@ h4{font-size: 1.5rem}
 .fa-instagram::before{content: "\f16d"}
 .fa-youtube-play::before{content: "\f16a"}
 html{overflow-x: hidden}
-body{background: rgb(255, 255, 255);font-family: "Open Sans", Arial, sans-serif;font-weight: 400;font-size: 15px;line-height: 1.8;color: rgb(134, 142, 150)}
+body{overflow-x: hidden;background: rgb(255, 255, 255);font-family: "Open Sans", Arial, sans-serif;font-weight: 400;font-size: 15px;line-height: 1.8;color: rgb(134, 142, 150)}
 a{transition: 0.3s;text-decoration: none}
 a:hover{text-decoration: none}
 h1,h2,h3,h4{color: rgb(0, 0, 0)}
