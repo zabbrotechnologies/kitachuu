@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var prevBtn = homeSlider.querySelector('.owl-prev');
     var nextBtn = homeSlider.querySelector('.owl-next');
     var dots = homeSlider.querySelectorAll('.owl-dot');
-    var currentSlide = 3; // Starts on slide 2 (index 3 in cloned list)
+    var currentSlide = items.length > 1 ? 3 : 0; // Starts on slide 2 only on multi-slide hero
     var realIndices = [2, 3];
 
     function updateHomeSlider() {
