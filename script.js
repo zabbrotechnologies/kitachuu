@@ -233,18 +233,42 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!prefersReducedMotion) {
       gsap.registerPlugin(ScrollTrigger);
 
+      // Navbar entrance
+      gsap.from('header .navbar-brand, header .nav-item', {
+        y: -18,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity'
+      });
+
       // Hero entrance
       var activeHero = document.querySelector('.home-slider .owl-item.active .slider-text');
       if (activeHero) {
         gsap.from(activeHero.querySelectorAll('h1, p'), {
-          y: 30,
+          y: 35,
           opacity: 0,
-          duration: 0.8,
+          duration: 0.85,
           stagger: 0.15,
           ease: 'power3.out',
           clearProps: 'transform,opacity'
         });
       }
+
+      // Hero subtle scroll parallax
+      gsap.utils.toArray('.home-slider .slider-item').forEach(function (slide) {
+        gsap.to(slide, {
+          backgroundPositionY: '65%',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.home-slider',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true
+          }
+        });
+      });
 
       // Section headings
       gsap.utils.toArray('.heading-wrap').forEach(function (heading) {
