@@ -116,6 +116,58 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
 
+    // Cursor drag & finger touch swipe for Featured Classes
+    var isDragging = false;
+    var startX = 0;
+    var dragDelta = 0;
+
+    function onDragStart(clientX) {
+      isDragging = true;
+      startX = clientX;
+      dragDelta = 0;
+      cStage.style.transition = 'none';
+    }
+
+    function onDragMove(clientX) {
+      if (!isDragging) return;
+      dragDelta = clientX - startX;
+    }
+
+    function onDragEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      if (dragDelta < -50 && cIndex < cItems.length - 1) {
+        cIndex++;
+      } else if (dragDelta > 50 && cIndex > 0) {
+        cIndex--;
+      }
+      updateClassesCarousel();
+    }
+
+    classesCarousel.style.cursor = 'grab';
+    classesCarousel.addEventListener('mousedown', function (e) {
+      e.preventDefault();
+      classesCarousel.style.cursor = 'grabbing';
+      onDragStart(e.clientX);
+    });
+    window.addEventListener('mousemove', function (e) {
+      onDragMove(e.clientX);
+    });
+    window.addEventListener('mouseup', function () {
+      if (isDragging) {
+        classesCarousel.style.cursor = 'grab';
+        onDragEnd();
+      }
+    });
+
+    classesCarousel.addEventListener('touchstart', function (e) {
+      if (e.touches.length) onDragStart(e.touches[0].clientX);
+    }, { passive: true });
+    classesCarousel.addEventListener('touchmove', function (e) {
+      if (e.touches.length) onDragMove(e.touches[0].clientX);
+    }, { passive: true });
+    classesCarousel.addEventListener('touchend', onDragEnd);
+
     window.addEventListener('resize', updateClassesCarousel);
     updateClassesCarousel();
   }
